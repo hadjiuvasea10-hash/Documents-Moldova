@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Actele Mele RM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: cartoon catalog — mascot hero, sticky search, chip filters, grid of "sticker" cards with ink outlines */
+:root{
+  --paper:#FFF7E3; --ink:#1E1A3A; --sky:#7FD3FF; --sun:#FFCC3D; --pop:#FF6B8A; --leaf:#5BD69A; --grape:#A98BFF; --white:#FFFFFF;
+  --display:"Fredoka","Baloo 2","Comic Sans MS",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(var(--ink) 1px,transparent 1.2px);background-size:22px 22px;background-color:var(--paper);}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sun)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--sun);border-bottom:4px solid var(--ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.5rem);padding-bottom:1.5rem}
+.hero .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.hero-text{flex:1 1 320px;min-width:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0 0 .4rem;text-wrap:balance;
+  text-shadow:3px 3px 0 var(--white),5px 5px 0 var(--ink)}
+.hero p{margin:0;font-weight:700;font-size:1.1rem;max-width:34em}
+.bubble{display:inline-block;margin-top:.8rem;background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:.4rem .9rem;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.mascot{width:150px;height:auto;flex:0 0 auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.mascot{animation:none}}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:3px dashed var(--ink);padding-block:14px}
+.search{display:flex;gap:10px;align-items:center;background:var(--white);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;box-shadow:4px 4px 0 var(--ink)}
+.search input{flex:1;min-width:0;border:0;outline:0;font:800 1.05rem var(--body);color:var(--ink);background:transparent;padding:6px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font:600 .95rem var(--display);border:3px solid var(--ink);background:var(--white);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .1s}
+.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--sun)}
+.chip:focus-visible,.btn:focus-visible,.star:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+
+main{padding-block:24px 48px}
+.count{font:600 1.1rem var(--display);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--white);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform .12s}
+.card:hover{transform:rotate(-.6deg) translateY(-2px)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tag{font:600 .8rem var(--display);border:2px solid var(--ink);border-radius:8px;padding:1px 8px;letter-spacing:.03em;text-transform:uppercase}
+.star{border:0;background:none;font-size:1.4rem;cursor:pointer;line-height:1;color:var(--ink);padding:0}
+.card h3{font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.2;margin:0;text-wrap:balance}
+.inst{font-weight:800;font-size:.9rem;opacity:.75}
+.card p{margin:0;font-size:.95rem}
+.actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.btn{font:600 .95rem var(--display);text-decoration:none;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;background:var(--sky);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.btn.alt{background:var(--white)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.fmt{font:800 .8rem var(--body);background:var(--paper);border:2px dashed var(--ink);border-radius:6px;padding:0 6px;align-self:flex-start}
+.empty{text-align:center;font:600 1.2rem var(--display);padding:40px 0}
+.note{background:var(--white);border:3px solid var(--ink);border-radius:20px;padding:16px 20px;box-shadow:5px 5px 0 var(--ink);margin-top:36px;font-weight:700;max-width:65ch}
+.note h2{font-family:var(--display);margin:0 0 6px;font-size:1.3rem}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--sun);font:600 1rem var(--display);padding:8px 16px;border-radius:999px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="mascot" viewBox="0 0 160 170" aria-hidden="true">
+      <path d="M30 18 h70 l32 32 v100 a10 10 0 0 1 -10 10 h-92 a10 10 0 0 1 -10 -10 v-122 a10 10 0 0 1 10 -10z" fill="#FFFFFF" stroke="#1E1A3A" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M100 18 v22 a10 10 0 0 0 10 10 h22" fill="#7FD3FF" stroke="#1E1A3A" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="58" cy="78" r="11" fill="#FFFFFF" stroke="#1E1A3A" stroke-width="4"/><circle cx="61" cy="80" r="5" fill="#1E1A3A"/>
+      <circle cx="98" cy="78" r="11" fill="#FFFFFF" stroke="#1E1A3A" stroke-width="4"/><circle cx="101" cy="80" r="5" fill="#1E1A3A"/>
+      <circle cx="44" cy="98" r="7" fill="#FF6B8A" opacity=".6"/><circle cx="112" cy="98" r="7" fill="#FF6B8A" opacity=".6"/>
+      <path d="M62 102 q16 16 32 0" fill="none" stroke="#1E1A3A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M44 125 h70 M44 138 h50" stroke="#1E1A3A" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+    </svg>
+    <div class="hero-text">
+      <h1>Actele Mele RM</h1>
+      <p>Formulare și modele oficiale din Republica Moldova, adunate într-un singur loc. Cauți, deschizi sursa oficială, gata.</p>
+      <span class="bubble">Salut! Ce act cauți azi? 📄</span>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <label class="search" for="q">
+      <span aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="ex: divorț, vehicul, șomer, marcă, firmă…" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Domenii"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Niciun act găsit. Încearcă alt cuvânt 🙃</p>
+  <section class="note">
+    <h2>Înainte să depui un act</h2>
+    Toate linkurile duc la site-urile instituțiilor (asp.gov.md, instante.justice.md, anofm.md, cnas.gov.md, agepi.gov.md etc.). Formularele se schimbă din când în când, așa că verifică versiunea direct la instituție sau pe servicii.gov.md. Aplicația nu oferă consultanță juridică.
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const CATS={
+  identitate:{n:"Identitate & stare civilă",c:"#7FD3FF"},
+  auto:{n:"Auto & vehicule",c:"#FFCC3D"},
+  afaceri:{n:"Afaceri",c:"#5BD69A"},
+  justitie:{n:"Justiție & instanțe",c:"#FF6B8A"},
+  munca:{n:"Muncă & social",c:"#A98BFF"},
+  fiscal:{n:"Fiscal",c:"#FFB37A"},
+  pi:{n:"Proprietate intelectuală",c:"#9CE8E0"},
+  mediu:{n:"Mediu",c:"#C6F07A"},
+  online:{n:"Servicii online",c:"#FFD6E8"}
+};
+const DOCS=[
+ {cat:"identitate",t:"Formular pentru diverse cereri (ASP)",i:"Agenția Servicii Publice",f:"PDF / DOCX",d:"Cerere generală la ASP. Pe aceeași pagină sunt cererile pentru certificate din Registrul de stat al populației.",u:"https://asp.gov.md/en/informatii-utile/formulare-tip",k:"cerere generala asp"},
+ {cat:"identitate",t:"Cereri privind cetățenia RM",i:"Agenția Servicii Publice",f:"PDF / DOCX",d:"Certificate de deținere / nedeținere a cetățeniei, renunțare, dobândire, repatriere.",u:"https://asp.gov.md/en/informatii-utile/formulare-tip",k:"cetatenie renuntare dobandire repatriere"},
+ {cat:"identitate",t:"Certificat privind componența familiei",i:"Agenția Servicii Publice",f:"PDF / DOCX",d:"Cerere pentru informații din Registrul de stat al populației, inclusiv componența familiei și atribuirea IDNP.",u:"https://asp.gov.md/en/informatii-utile/formulare-tip",k:"familie idnp registrul populatiei"},
+ {cat:"identitate",t:"Acte de stare civilă online",i:"ASP + Agenția de Guvernare Electronică",f:"Serviciu online",d:"Servicii de stare civilă digitalizate (naștere, căsătorie etc.), cu status urmărit în MCabinet.",u:"https://egov.md/en/node/39892",k:"nastere casatorie deces stare civila"},
+ {cat:"identitate",t:"Cerere acces la informații din registre",i:"Agenția Servicii Publice",f:"PDF",d:"Pentru organizații: acces la date din RSP, RSV, RSCV, RSUD prin sisteme informaționale.",u:"https://www.asp.gov.md/sites/default/files/documents/servicii/servicii-informationale/Anexa_nr_1_Cerere_acces_la_RI_utiliz_externi.pdf",k:"registru acces organizatie"},
+
+ {cat:"auto",t:"Vânzare-cumpărare vehicul (ghid vânzător)",i:"Agenția Servicii Publice",f:"Ghid PDF",d:"Pașii pentru vânzător, inclusiv contractul de vânzare-cumpărare generat automat (model ASP).",u:"https://www.asp.gov.md/sites/default/files/servicii/ghid/GHIDUL-vanzator.pdf",k:"masina vanzare contract auto"},
+ {cat:"auto",t:"Vânzare-cumpărare vehicul (ghid cumpărător)",i:"Agenția Servicii Publice",f:"Ghid PDF",d:"Cum preiei mașina pe numele tău online și primești certificatul provizoriu în MCabinet.",u:"https://www.asp.gov.md/sites/default/files/servicii/ghid/GHIDUL-cumparator.pdf",k:"masina cumparare inmatriculare"},
+ {cat:"auto",t:"Transmiterea dreptului de proprietate asupra vehiculului",i:"servicii.gov.md",f:"Fișa serviciului",d:"Ce acte trebuie, cât costă și unde se depune pentru transferul de proprietate.",u:"https://servicii.gov.md/en/service/008000736",k:"transfer proprietate auto"},
+ {cat:"auto",t:"Extras din Registrul de stat al vehiculelor",i:"Agenția Servicii Publice",f:"Ghid PDF",d:"Cerere online pentru extras din RSV, cu tarifele pe număr de vehicule.",u:"https://www.asp.gov.md/sites/default/files/servicii/ghid/GHIDUL-utilizatorului--Extras-din-RSV.pdf",k:"extras rsv vehicul"},
+ {cat:"auto",t:"Permisiune de înmatriculare pe baza copiilor actelor din străinătate",i:"Agenția Servicii Publice",f:"PDF / DOCX",d:"Formular pentru vehicule importate când ai doar copii ale documentelor tehnice.",u:"https://asp.gov.md/en/informatii-utile/formulare-tip",k:"import inmatriculare strainatate"},
+ {cat:"auto",t:"Declarație privind vehiculele scoase din uz",i:"Agenția de Mediu",f:"PDF / DOC",d:"Pentru întreprinderile care importă vehicule M1/N1 pentru consum propriu.",u:"https://am.gov.md/sites/default/files/document/attachments/vehicule%20scoase%20din%20uz%20pdf%20%281%29.pdf",k:"vehicule uz import mediu dezmembrare"},
+
+ {cat:"afaceri",t:"Cerere de înregistrare a persoanei juridice",i:"Agenția Servicii Publice",f:"PDF",d:"Formularul pentru înregistrarea de stat a unui SRL sau a altei persoane juridice.",u:"https://www.asp.gov.md/sites/default/files/servicii/e-servicii/formulare-tip/2/inregistrarea-de-stat/1%20Cerere%20privind%20inregistrarea%20de%20stat%20a%20persoanei%20juridice.pdf",k:"firma srl infiintare"},
+ {cat:"afaceri",t:"Modificări în Registrul de stat al persoanelor juridice",i:"Agenția Servicii Publice",f:"PDF / DOCX",d:"Cerere pentru înregistrarea modificărilor și completărilor datelor firmei.",u:"https://asp.gov.md/en/informatii-utile/formulare-tip",k:"modificare firma administrator sediu"},
+ {cat:"afaceri",t:"Înregistrarea întreprinzătorului individual (ÎI)",i:"servicii.gov.md",f:"Fișa serviciului",d:"Cum depui cererea pentru ÎI: la ghișeu, prin e-mail cu semnătură electronică sau prin poștă.",u:"https://servicii.gov.md/en/service/003000634",k:"intreprinzator individual ii"},
+ {cat:"afaceri",t:"Declarația privind beneficiarul efectiv",i:"Agenția Servicii Publice",f:"PDF",d:"Declarația beneficiarilor efectivi (varianta pentru agenții economici din regiunea transnistreană).",u:"https://www.asp.gov.md/sites/default/files/servicii/e-servicii/formulare-tip/2/alte/07-Declaratia%20privind%20beneficiarul%20efectivbeneficiarii%20efectivi%20pentru%20agentii%20economici%20din%20regiunea%20transnistreana.pdf",k:"beneficiar efectiv"},
+ {cat:"afaceri",t:"Copii de pe actele de constituire ale firmei",i:"Agenția Servicii Publice",f:"Pagină",d:"Cerere de copii după statut, decizia de înregistrare și alte acte din dosarul firmei.",u:"https://asp.gov.md/en/servicii/persoane-juridice/informatii-afaceri",k:"statut copie firma"},
+
+ {cat:"justitie",t:"Cerere de chemare în judecată: desfacerea căsătoriei",i:"Judecătoria Căușeni",f:"PDF",d:"Model tip pentru divorț prin instanță, cu circumstanțele de fapt și pretenții.",u:"https://jcs.instante.justice.md/sites/jcs.instante.justice.md/files/cerere%20de%20chemare%20%C3%AEn%20judecat%C4%83%20tip%20prvind%20desfacerea%20casatoriei%20%281%29.pdf",k:"divort casatorie"},
+ {cat:"justitie",t:"Cerere: stabilirea domiciliului copilului",i:"Judecătoria Ungheni",f:"PDF",d:"Model de cerere de chemare în judecată, cu autoritatea tutelară ca parte.",u:"https://jun.instante.justice.md/sites/jun.instante.justice.md/files/acte%20planuri%20%C8%99i%20raparte/cerere%20de%20chemare%20%C3%AEn%20judecat%C4%83%20tip%20prvind%20stabilirea%20domiciliului%20copilului.pdf",k:"copil domiciliu custodie"},
+ {cat:"justitie",t:"Cerere: partajul bunurilor comune",i:"Judecătoria Ungheni",f:"PDF",d:"Model pentru împărțirea bunurilor proprietate comună în devălmășie.",u:"https://jun.instante.justice.md/sites/jun.instante.justice.md/files/acte%20planuri%20%C8%99i%20raparte/cerere%20de%20chemare%20%C3%AEn%20judecat%C4%83%20tip%20prvind%20partajul%20averii.pdf",k:"partaj avere bunuri"},
+ {cat:"justitie",t:"Cerere în contencios administrativ (instrucțiune)",i:"Judecătoria Căușeni",f:"PDF",d:"Cum scrii o cerere împotriva unui act al unei autorități publice.",u:"https://jcs.instante.justice.md/sites/jcs.instante.justice.md/files/Cerere%20de%20chemare%20%C3%AEn%20judecat%C4%83%20contencios%20administrativ%20instruc%C8%9Biune_0%20%284%29%20%281%29.pdf",k:"contencios autoritate act administrativ"},
+ {cat:"justitie",t:"Cerere copie înregistrare audio a ședinței",i:"Judecătoria Chișinău",f:"PDF",d:"Model pentru a primi înregistrarea audio a unei ședințe în cauză civilă.",u:"https://jc.instante.justice.md/sites/jc.instante.justice.md/files/Model%20de%20cerere%20privind%20eliberarea%20copiei%20de%20pe%20%C3%AEnregistrarea%20audio%20a%20%C8%99edin%C8%9Bei%20de%20judecat%C4%83%20%28civil%29.pdf",k:"audio sedinta copie"},
+
+ {cat:"munca",t:"Înregistrare cu statut de șomer",i:"ANOFM",f:"Document",d:"Lista actelor: cererea de înregistrare și declarația pe propria răspundere.",u:"https://www.anofm.md/view_document?nid=20841",k:"somer somaj loc de munca"},
+ {cat:"munca",t:"Procedura de înregistrare a șomerilor",i:"ANOFM",f:"Document",d:"Hotărârea Guvernului 1276/2018: unde și cum te înregistrezi ca șomer.",u:"https://anofm.md/view_document?nid=1879",k:"procedura somer"},
+ {cat:"munca",t:"Pensii, indemnizații și formulare CNAS",i:"Casa Națională de Asigurări Sociale",f:"Pagină",d:"Pensii, indemnizații de maternitate și creșterea copilului, ajutoare, plus servicii electronice.",u:"https://cnas.gov.md/index.php/en/node/191",k:"pensie indemnizatie maternitate copil cnas"},
+
+ {cat:"fiscal",t:"Formulare tipizate cu regim special (comandă online)",i:"Serviciul Fiscal de Stat",f:"Ghid PDF",d:"Cum comanzi serii și numere pentru facturi fiscale și alte formulare tipizate.",u:"https://coft-c.sfs.md/storage/pdf/ghid.pdf",k:"factura fiscala tva formulare"},
+
+ {cat:"pi",t:"Cerere de înregistrare a mărcii",i:"AGEPI",f:"DOC + ghid PDF",d:"Formularul F-02-TM-001, cu ghid de completare. Pe pagină: și reînnoirea mărcii.",u:"https://agepi.gov.md/en/formulare/trademarks",k:"marca brand logo"},
+ {cat:"pi",t:"Formulare pentru soiuri de plante",i:"AGEPI",f:"DOC",d:"Cereri pentru protecția soiurilor de plante.",u:"https://www.agepi.gov.md/en/formulare/plants",k:"soiuri plante agricultura"},
+
+ {cat:"online",t:"Portalul serviciilor publice",i:"servicii.gov.md",f:"Portal",d:"Fișa fiecărui serviciu public: acte necesare, cost, termen, modele de cereri.",u:"https://servicii.gov.md/en/service/008030735",k:"portal servicii"},
+ {cat:"online",t:"Harta serviciilor EVO",i:"evo.gov.md",f:"Portal",d:"Toate serviciile disponibile prin EVO: cetățenie, indemnizații, certificate și altele.",u:"https://evo.gov.md/acasa/harta-site-ului?culture=en",k:"evo servicii online"}
+];
+
+const $=s=>document.querySelector(s);
+let active="toate", favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem("acte-fav")||"[]"))}catch(e){}
+function saveFav(){try{localStorage.setItem("acte-fav",JSON.stringify([...favs]))}catch(e){}}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+function chips(){
+  const list=[["toate","Toate"],["fav","⭐ Salvate"],...Object.entries(CATS).map(([k,v])=>[k,v.n])];
+  $("#chips").innerHTML=list.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===active}">${n}</button>`).join("");
+}
+function render(){
+  const q=norm($("#q").value.trim());
+  const out=DOCS.filter((d,i)=>{
+    if(active==="fav"&&!favs.has(i))return false;
+    if(active!=="toate"&&active!=="fav"&&d.cat!==active)return false;
+    return !q||norm(d.t+" "+d.i+" "+d.d+" "+d.k+" "+CATS[d.cat].n).includes(q);
+  });
+  $("#count").textContent=`${out.length} ${out.length===1?"act găsit":"acte găsite"}`;
+  $("#empty").hidden=out.length>0;
+  $("#grid").innerHTML=out.map(d=>{const i=DOCS.indexOf(d),c=CATS[d.cat];return `
+    <article class="card">
+      <div class="card-top"><span class="tag" style="background:${c.c}">${c.n}</span>
+        <button class="star" data-fav="${i}" aria-label="${favs.has(i)?"Scoate din salvate":"Salvează"}">${favs.has(i)?"★":"☆"}</button></div>
+      <h3>${d.t}</h3>
+      <span class="inst">${d.i}</span>
+      <span class="fmt">${d.f}</span>
+      <p>${d.d}</p>
+      <div class="actions">
+        <a class="btn" href="${d.u}" target="_blank" rel="noopener">Deschide sursa ↗</a>
+        <button class="btn alt" data-copy="${i}">Copiază link</button>
+      </div>
+    </article>`}).join("");
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,1600)}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;active=b.dataset.k;chips();render()});
+$("#q").addEventListener("input",render);
+$("#grid").addEventListener("click",e=>{
+  const f=e.target.closest("[data-fav]");
+  if(f){const i=+f.dataset.fav;favs.has(i)?favs.delete(i):favs.add(i);saveFav();render();toast(favs.has(i)?"Salvat ⭐":"Scos din salvate");return}
+  const c=e.target.closest("[data-copy]");
+  if(c){const u=DOCS[+c.dataset.copy].u;
+    navigator.clipboard.writeText(u).then(()=>toast("Link copiat ✔")).catch(()=>{toast("Nu s-a putut copia")});}
+});
+chips();render();
+</script>
+</body>
+</html>
